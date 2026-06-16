@@ -28,7 +28,9 @@ const STATE_PATH = path.join(ROOT, 'state', 'seen.json');
 
 function loadJson(p, fallback) {
   try {
-    return JSON.parse(readFileSync(p, 'utf8'));
+    // .replace retire un eventuel BOM (U+FEFF, ajoute par ex. par le
+    // Bloc-notes Windows) qui ferait planter JSON.parse.
+    return JSON.parse(readFileSync(p, 'utf8').replace(/^﻿/, ''));
   } catch {
     return fallback;
   }
