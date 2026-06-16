@@ -1,7 +1,7 @@
 {
-  "cityLabel": "Nancy + Vandœuvre-lès-Nancy",
-  "bounds": [6.05, 48.75, 6.30, 48.60],
-  "keywords": ["nancy", "vandoeuvre", "vandœuvre", "crous", "résidence"],
+  "cityLabel": "TEST Île-de-France (validation email cloud)",
+  "bounds": [1.8, 49.1, 2.8, 48.4],
+  "keywords": [],
   "maxPrice": null,
   "toolId": "auto"
 }
