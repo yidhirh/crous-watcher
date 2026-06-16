@@ -5,7 +5,9 @@ name: CROUS Watch
 # - "workflow_dispatch" : bouton "Run workflow" pour lancer a la main / tester.
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    # Toutes les 10 min, mais decalees des minutes "rondes" (:00, :10...)
+    # que GitHub sature : cela reduit les retards de planification.
+    - cron: "3,13,23,33,43,53 * * * *"
   workflow_dispatch:
 
 # Necessaire pour reecrire state/seen.json (anti-doublon) dans le depot.
