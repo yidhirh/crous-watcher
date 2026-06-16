@@ -1,0 +1,21 @@
+{
+  "name": "crous-watcher",
+  "version": "1.0.0",
+  "description": "Surveillance des logements etudiants CROUS (Nancy / Vandoeuvre-les-Nancy) avec notifications email, Telegram et navigateur.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "check": "node src/check-once.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "nodemailer": "^6.9.13"
+  },
+  "license": "MIT"
+}

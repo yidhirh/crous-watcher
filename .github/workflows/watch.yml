@@ -1,0 +1,62 @@
+name: CROUS Watch
+
+# Surveillance planifiee des logements CROUS, gratuite et 24h/24.
+# - "schedule" : execution automatique toutes les 10 minutes (heure UTC).
+# - "workflow_dispatch" : bouton "Run workflow" pour lancer a la main / tester.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+# Necessaire pour reecrire state/seen.json (anti-doublon) dans le depot.
+permissions:
+  contents: write
+
+# Empeche deux executions de se chevaucher.
+concurrency:
+  group: crous-watch
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Installer les dependances
+        run: npm ci
+
+      - name: Verifier les logements CROUS
+        env:
+          # --- Reglages SMTP non sensibles (Gmail) ---
+          SMTP_HOST: smtp.gmail.com
+          SMTP_PORT: "587"
+          SMTP_SECURE: "false"
+          # --- Secrets (a definir dans Settings > Secrets and variables > Actions) ---
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+          # --- Telegram (optionnel) ---
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: npm run check
+
+      - name: Sauvegarder l'etat (anti-doublon)
+        run: |
+          if [ -n "$(git status --porcelain state/seen.json)" ]; then
+            git config user.name "crous-watcher-bot"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add state/seen.json
+            git commit -m "chore: maj etat surveillance [skip ci]"
+            git push
+          else
+            echo "Aucun changement d'etat a sauvegarder."
+          fi

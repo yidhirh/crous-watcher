@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CROUS Watcher — Surveillance logements étudiants</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🏠</span>
+      <div>
+        <h1>CROUS Watcher</h1>
+        <p class="subtitle">Surveillance des logements étudiants CROUS</p>
+      </div>
+    </div>
+    <div class="status-pill" id="statusPill">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">Chargement…</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="card config">
+      <h2>Configuration</h2>
+
+      <div class="field">
+        <label for="cityKey">Ville / zone cible</label>
+        <select id="cityKey"></select>
+      </div>
+
+      <div class="field custom-bounds hidden" id="customBoundsWrap">
+        <label>Zone personnalisée (ouest, nord, est, sud)</label>
+        <div class="bounds-grid">
+          <input type="number" step="0.0001" id="bWest" placeholder="ouest (lon)" />
+          <input type="number" step="0.0001" id="bNorth" placeholder="nord (lat)" />
+          <input type="number" step="0.0001" id="bEast" placeholder="est (lon)" />
+          <input type="number" step="0.0001" id="bSouth" placeholder="sud (lat)" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="keywords">Mots-clés (séparés par des virgules)</label>
+        <input type="text" id="keywords" placeholder="Nancy, Vandœuvre, CROUS, résidence" />
+        <small>Filtre optionnel. Laisser vide = tous les logements de la zone.</small>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="interval">Fréquence (minutes)</label>
+          <input type="number" id="interval" min="5" value="7" />
+          <small id="minHint"></small>
+        </div>
+        <div class="field">
+          <label for="maxPrice">Loyer max (€/mois, optionnel)</label>
+          <input type="number" id="maxPrice" min="0" placeholder="ex : 400" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email">Email de notification</label>
+        <input type="email" id="email" placeholder="vous@exemple.com" />
+        <small id="emailCap"></small>
+      </div>
+
+      <div class="actions">
+        <button id="btnSave" class="btn ghost">💾 Enregistrer</button>
+        <button id="btnStart" class="btn primary">▶ Démarrer la surveillance</button>
+        <button id="btnStop" class="btn danger" disabled>⛔ Arrêter</button>
+        <button id="btnCheck" class="btn ghost">🔄 Vérifier maintenant</button>
+        <button id="btnTestEmail" class="btn ghost">✉️ Tester l'email</button>
+        <button id="btnNotif" class="btn ghost">🔔 Activer notifications navigateur</button>
+      </div>
+      <p class="msg" id="msg"></p>
+    </section>
+
+    <section class="card">
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section class="card">
+      <h2>Logements détectés <span class="badge" id="countBadge">0</span></h2>
+      <p class="hint">Dès qu'un logement apparaît, vous recevez un email (et Telegram / navigateur si configurés). Cliquez sur le lien pour faire votre demande vous-même.</p>
+      <div class="table-wrap">
+        <table id="listingsTable">
+          <thead>
+            <tr>
+              <th>Détecté</th>
+              <th>Logement</th>
+              <th>Ville / Résidence</th>
+              <th>Loyer</th>
+              <th>Surface</th>
+              <th>État</th>
+              <th>Lien</th>
+            </tr>
+          </thead>
+          <tbody id="listingsBody">
+            <tr class="empty"><td colspan="7">Aucun logement détecté pour le moment.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footnote">
+      <p>Outil personnel, local et respectueux : une requête par vérification, aucune connexion à votre compte, aucune réservation automatique. Pensez à faire vos demandes vous-même sur le site officiel CROUS.</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
